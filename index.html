@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Countdown 🎉</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  #countdown {
+    display: flex;
+    gap: 20px;
+  }
+
+  .time-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .time-box span {
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 0.9em;
+    letter-spacing: 1px;
+  }
+
+  .wish {
+    margin-top: 30px;
+    font-size: 1.5em;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #fff, 0 0 20px #ffb6c1, 0 0 30px #ff69b4;
+    }
+    to {
+      text-shadow: 0 0 20px #fff, 0 0 30px #ff6f91, 0 0 40px #ff3cac;
+    }
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 1.8em;
+    }
+    #countdown {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+<h1>🎉 Countdown to My Birthday 🎂</h1>
+
+<div id="countdown">
+  <div class="time-box">
+    <span id="days">0</span>
+    <div class="label">Days</div>
+  </div>
+  <div class="time-box">
+    <span id="hours">0</span>
+    <div class="label">Hours</div>
+  </div>
+  <div class="time-box">
+    <span id="minutes">0</span>
+    <div class="label">Minutes</div>
+  </div>
+  <div class="time-box">
+    <span id="seconds">0</span>
+    <div class="label">Seconds</div>
+  </div>
+</div>
+
+<div class="wish" id="wishText">Only 2 days to my birthday 🎈💖</div>
+
+<script>
+  // 🎂 Target: November 12 at 12:00AM (midnight)
+  const targetYear = new Date().getFullYear();
+  const birthday = new Date(targetYear, 10, 12, 0, 0, 0, 0).getTime(); // Month 10 = November
+
+  const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = birthday - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor(
+      (distance % (1000 * 60 * 60)) / (1000 * 60)
+    );
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+    const wishText = document.getElementById("wishText");
+
+    if (distance <= 0) {
+      clearInterval(countdown);
+      wishText.innerHTML = "🎂 It's My Birthday Today! 🎉💃💖";
+      document.getElementById("countdown").style.display = "none";
+    } else if (days > 1) {
+      wishText.innerHTML = `Only ${days} days left to my birthday 🎈💖 Can't wait!`;
+    } else if (days === 1) {
+      wishText.innerHTML = "Just 1 day to go 🎊🔥!";
+    } else if (days === 0) {
+      wishText.innerHTML = "It's almost midnight! 💫🎉";
+    }
+  }, 1000);
+  
+
+  
+    // Disable right-click
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    
+    // Disable F12, Ctrl+Shift+I, Ctrl+U
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12' || 
+          (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || 
+          (e.ctrlKey && e.key === 'U')) {
+        e.preventDefault();
+        alert('Developer tools are disabled 🚫');
+      }
+    });
+    
+    
+</script>
+</body>
+</html>
